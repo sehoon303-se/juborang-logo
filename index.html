@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주보랑 3D 로고 시안 6종</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: #F7F6F2;
+      color: #1F2937;
+      padding: 20px 16px 48px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    p.sub { font-size: 14px; color: #6B7280; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #EAE6DD;
+    }
+    .card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .info { padding: 14px 16px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1E4B3A;
+      background: #E6F0EC;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .desc { font-size: 13px; color: #4B5563; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>주보랑 3D 로고 시안 6종</h1>
+      <p class="sub">리보카(RiBoCa)와 같은 3D 클레이 스타일입니다. 눌러서 크게 보실 수 있어요.</p>
+    </header>
+    <div class="grid">
+      <div class="card">
+        <img src="images/1.jpg" alt="1안" onclick="openModal(this.src)" />
+        <div class="info">
+          <span class="badge">1안 · 추천</span>
+          <div class="title">주보 · 마이크 · 자막 캐릭터형</div>
+          <div class="desc">리보카와 가장 비슷한 3인조 구성. 주보·음향·자막 기능이 한눈에 보입니다.</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/2.jpg" alt="2안" onclick="openModal(this.src)" />
+        <div class="info">
+          <span class="badge">2안</span>
+          <div class="title">주보 다발 · 십자가 · 스피커형</div>
+          <div class="desc">나무 십자가와 스피커가 들어간 따뜻한 교회 미디어 느낌입니다.</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/3.jpg" alt="3안" onclick="openModal(this.src)" />
+        <div class="info">
+          <span class="badge">3안</span>
+          <div class="title">단독 주보 캐릭터형 (금색 십자가)</div>
+          <div class="desc">USB 라벨이나 작은 아이콘으로 줄여도 가장 또렷하게 보입니다.</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/4.jpg" alt="4안" onclick="openModal(this.src)" />
+        <div class="info">
+          <span class="badge">4안</span>
+          <div class="title">주보 · 마이크 · 성경책 (무표정)</div>
+          <div class="desc">귀여운 눈·입을 빼고 단정하게 만든 3종 아이콘 구성입니다.</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/5.jpg" alt="5안" onclick="openModal(this.src)" />
+        <div class="info">
+          <span class="badge">5안</span>
+          <div class="title">미니멀 양각 주보형</div>
+          <div class="desc">점토 질감은 살리면서 차분하고 고급스러운 문구류 브랜드 느낌입니다.</div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/6.jpg" alt="6안" onclick="openModal(this.src)" />
+        <div class="info">
+          <span class="badge">6안</span>
+          <div class="title">초록 주보 + 노란 리본 단독형</div>
+          <div class="desc">흰 배경에 초록 주보 캐릭터와 굵은 글씨로 시원하게 배치했습니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="modal" class="modal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="" />
+  </div>
+  <script>
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modal').classList.add('open');
+    }
+  </script>
+</body>
+</html>
