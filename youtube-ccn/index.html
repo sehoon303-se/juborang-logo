@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유튜브 CCN 전략 & 주제 확장 분석기</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ytRed: '#DC2626',
+                        ytRedDark: '#B91C1C',
+                        studioDark: '#0F172A',
+                        studioSlate: '#1E293B',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 고대비 라이트 캔버스 및 16px 기본 폰트 크기 적용 */
+        html {
+            font-size: 16px;
+        }
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            line-height: 1.6;
+        }
+        .ccn-ring {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .crisp-header {
+            background: #FFFFFF;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        /* 커스텀 슬라이더 터치 영역 및 시인성 강화 */
+        input[type="range"] {
+            height: 10px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        /* 로딩 스피너 */
+        .loader {
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            border-top: 3px solid #ffffff;
+            width: 22px;
+            height: 22px;
+            animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+
+    <!-- 1. 슬림 상단 헤더 (높이 압축: 로고 + 타이틀 + 빠른 예시 프리셋 + CCN 배지를 한 줄에 통합 배치) -->
+    <header class="crisp-header sticky top-0 z-50 shadow-xs">
+        <div class="max-w-[1600px] w-full mx-auto px-4 py-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <!-- 좌측: 앱 로고 & 타이틀 -->
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-[#DC2626] p-2 rounded-lg shadow-sm flex items-center justify-center shrink-0">
+                        <i data-lucide="play" class="w-5 h-5 text-white fill-current"></i>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F172A]">
+                            유튜브 CCN 전략 & 주제 확장 분석기
+                        </h1>
+                        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-[#DC2626] border border-red-200">
+                            Paddy Galloway 프레임워크
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 우측: 빠른 예시 프리셋 4종 + 섹션 퀵 점프(모바일용) -->
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2 w-full lg:w-auto">
+                    <span class="hidden md:inline text-xs font-extrabold text-[#334155] mr-1">사례 즉시 열기:</span>
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
+                        <button type="button" onclick="loadPreset('focusJesus')" class="min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-red-50 hover:bg-red-100 text-[#B91C1C] border-2 border-[#DC2626] transition flex items-center justify-center gap-1 cursor-pointer shrink-0 whitespace-nowrap">
+                            <span>🙏 기도 채널</span>
+                        </button>
+                        <button type="button" onclick="loadPreset('astro')" class="min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white hover:bg-slate-100 text-[#0F172A] border border-[#CBD5E1] hover:border-slate-400 transition flex items-center justify-center gap-1 cursor-pointer shrink-0 whitespace-nowrap">
+                            <span>🔭 천체 사진</span>
+                        </button>
+                        <button type="button" onclick="loadPreset('basketball')" class="min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white hover:bg-slate-100 text-[#0F172A] border border-[#CBD5E1] hover:border-slate-400 transition flex items-center justify-center gap-1 cursor-pointer shrink-0 whitespace-nowrap">
+                            <span>🏀 농구 채널</span>
+                        </button>
+                        <button type="button" onclick="loadPreset('youtube')" class="min-h-[38px] px-3 py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white hover:bg-slate-100 text-[#0F172A] border border-[#CBD5E1] hover:border-slate-400 transition flex items-center justify-center gap-1 cursor-pointer shrink-0 whitespace-nowrap">
+                            <span>📈 유튜브 노하우</span>
+                        </button>
+                    </div>
+                    <!-- 모바일/태블릿 퀵 이동 버튼 -->
+                    <div class="flex xl:hidden items-center gap-1 sm:ml-1 sm:pl-2 sm:border-l border-slate-300">
+                        <a href="#col-diagram" class="flex-1 sm:flex-none min-h-[38px] px-2.5 py-1.5 text-xs font-extrabold rounded-lg bg-slate-100 text-[#0F172A] flex items-center justify-center">동심원</a>
+                        <a href="#col-expansion" class="flex-1 sm:flex-none min-h-[38px] px-2.5 py-1.5 text-xs font-extrabold rounded-lg bg-red-50 text-[#DC2626] flex items-center justify-center">확장안</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 알림 메시지 박스 (alert 대체) -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- 메인 풀-와이드 3열 대시보드 컨테이너 (상단부터 모든 창이 한눈에 활짝 열림) -->
+    <main class="flex-grow max-w-[1600px] w-full mx-auto px-3 sm:px-4 py-4">
+        <div id="results-wrapper" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+            <!-- [1열 - 좌측 4칸] 주제 입력 폼 + CCN 3대 체크리스트 슬라이더 통합 창 -->
+            <section id="col-input" class="lg:col-span-4 space-y-4">
+                <!-- 주제 입력 창 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-[#CBD5E1] overflow-hidden">
+                    <div class="bg-slate-50 px-4 py-2.5 border-b border-[#CBD5E1] flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-[#0F172A]">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-[#DC2626]"></i>
+                            <h2 class="font-extrabold text-base">1. 영상 주제 입력</h2>
+                        </div>
+                        <span id="analysis-mode-label" class="text-xs font-bold text-[#334155]">내장 분석 모드</span>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <div>
+                            <label for="channel-category" class="block text-sm font-extrabold text-[#0F172A] mb-1">
+                                내 채널 분야 / 카테고리 <span class="text-[#DC2626]">*</span>
+                            </label>
+                            <input type="text" id="channel-category" 
+                                placeholder="예: 천체 사진, 농구, 자취 요리, IT 리뷰" 
+                                class="w-full min-h-[44px] px-3.5 py-2 bg-white border-2 border-[#CBD5E1] rounded-xl text-sm sm:text-base text-[#0F172A] placeholder:text-slate-400 focus:ring-2 focus:ring-red-500/20 focus:border-[#DC2626] outline-none transition font-bold"
+                                value="천체 사진 및 우주 관측">
+                        </div>
+
+                        <div>
+                            <label for="video-topic" class="block text-sm font-extrabold text-[#0F172A] mb-1">
+                                기획 중인 영상 주제 또는 가제 <span class="text-[#DC2626]">*</span>
+                            </label>
+                            <input type="text" id="video-topic" 
+                                placeholder="예: 망원경 리뷰 및 안드로메다 은하 촬영법" 
+                                class="w-full min-h-[44px] px-3.5 py-2 bg-white border-2 border-[#CBD5E1] rounded-xl text-sm sm:text-base text-[#0F172A] placeholder:text-slate-400 focus:ring-2 focus:ring-red-500/20 focus:border-[#DC2626] outline-none transition font-bold"
+                                value="300만 원짜리 천체 망원경 리뷰 및 안드로메다 은하 촬영법">
+                        </div>
+
+                        <button id="analyze-btn" onclick="analyzeTopicWithGemini()" 
+                            class="w-full min-h-[46px] px-4 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm sm:text-base font-extrabold rounded-xl shadow-md shadow-red-600/20 transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                            <span id="analyze-btn-label">CCN 전략 분석 실행</span>
+                        </button>
+                        <p id="analyze-helper" class="text-xs font-bold text-[#334155] leading-snug bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                            API 키 없이도 버튼을 누르면 내장 분석 엔진이 결과 카드를 채웁니다. 상단 사례 버튼으로도 바로 열 수 있습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CCN 필수 3대 체크리스트 창 (모두 펼쳐진 상태로 슬라이더 조작) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-[#CBD5E1] overflow-hidden">
+                    <div class="bg-slate-50 px-4 py-2.5 border-b border-[#CBD5E1] flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-[#0F172A] flex items-center gap-2">
+                            <i data-lucide="check-square" class="w-4 h-4 text-[#DC2626]"></i>
+                            2. 필수 3대 체크리스트
+                        </h3>
+                        <span class="text-xs font-extrabold text-[#0F172A] bg-white border border-[#CBD5E1] px-2 py-0.5 rounded-md">
+                            슬라이더 조절
+                        </span>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <!-- 체크리스트 1: Core -->
+                        <div class="p-3 rounded-xl bg-red-50/50 border border-red-200 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-extrabold text-[#0F172A]">
+                                    <span class="text-[#DC2626]">① CORE 핵심 팬:</span> 기존 팬이 열광할까?
+                                </span>
+                                <span class="text-base font-black text-[#DC2626] shrink-0"><span id="score-label-core">92</span>점</span>
+                            </div>
+                            <input type="range" id="slider-core" min="10" max="100" value="92" oninput="manualUpdateScore('core', this.value)"
+                                class="w-full bg-red-200 accent-[#DC2626]">
+                            <p id="reason-core" class="text-xs sm:text-sm text-[#334155] leading-snug">
+                                채널의 본질인 천체 촬영 장비와 심우주(안드로메다) 관측을 직접 다루어 기존 구독자의 클릭률과 만족도가 매우 높습니다.
+                            </p>
+                        </div>
+
+                        <!-- 체크리스트 2: Casual -->
+                        <div class="p-3 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-extrabold text-[#0F172A]">
+                                    <span class="text-[#B45309]">② CASUAL 관심층:</span> 가벼운 관심층도 볼까?
+                                </span>
+                                <span class="text-base font-black text-[#B45309] shrink-0"><span id="score-label-casual">58</span>점</span>
+                            </div>
+                            <input type="range" id="slider-casual" min="10" max="100" value="58" oninput="manualUpdateScore('casual', this.value)"
+                                class="w-full bg-amber-200 accent-[#D97706]">
+                            <p id="reason-casual" class="text-xs sm:text-sm text-[#334155] leading-snug">
+                                밤하늘이나 사진 촬영에 가벼운 호기심이 있는 시청자들에게 '300만 원짜리 장비의 결과물'은 어느 정도 호기심을 자극합니다.
+                            </p>
+                        </div>
+
+                        <!-- 체크리스트 3: New -->
+                        <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-200 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-extrabold text-[#0F172A]">
+                                    <span class="text-[#1D4ED8]">③ NEW 신규 대중:</span> 초면 대중도 클릭할까?
+                                </span>
+                                <span class="text-base font-black text-[#1D4ED8] shrink-0"><span id="score-label-new">35</span>점</span>
+                            </div>
+                            <input type="range" id="slider-new" min="10" max="100" value="35" oninput="manualUpdateScore('new', this.value)"
+                                class="w-full bg-blue-200 accent-[#2563EB]">
+                            <p id="reason-new" class="text-xs sm:text-sm text-[#334155] leading-snug">
+                                '망원경 리뷰 및 촬영법'이라는 튜토리얼식 접근은 우주에 관심이 없던 일반 시청자가 홈 피드에서 클릭할 확률이 낮습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- [2열 - 중앙 4칸] 고시인성 CCN 동심원 다이어그램 + 종합 판정 요약 창 -->
+            <section id="col-diagram" class="lg:col-span-4 space-y-4">
+                <!-- 종합 판정 & 바이럴 잠재력 요약 창 -->
+                <div id="verdict-banner" class="bg-white rounded-2xl p-4 shadow-sm border border-[#CBD5E1] border-l-8 border-l-[#DC2626] space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="verdict-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-red-100 text-[#B91C1C] border border-red-300">
+                            CORE 편중형 (니치 타겟)
+                        </span>
+                        <div class="flex items-baseline gap-1 bg-slate-100 px-3 py-1 rounded-xl border border-[#CBD5E1]">
+                            <span class="text-xs font-extrabold text-[#334155]">확장 잠재력</span>
+                            <span id="total-potential-score" class="text-2xl font-black text-[#DC2626] ml-1">62</span>
+                            <span class="text-xs font-extrabold text-[#334155]">/100</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs font-bold text-[#334155] bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 truncate" id="analyzed-topic-label">
+                        분석 주제: 300만 원짜리 천체 망원경 리뷰 및 안드로메다 은하 촬영법
+                    </div>
+
+                    <h3 id="verdict-title" class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug">
+                        기존 열성 팬은 열광하지만, 일반 대중(New)이 클릭할 명분이 부족합니다.
+                    </h3>
+                    <p id="verdict-summary" class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                        '망원경 리뷰'나 '촬영법'은 이미 천체 사진에 입문한 Core 시청자에게는 유익하지만, 우주에 막연한 호기심만 있는 Casual 시청자나 일반 대중(New)에게는 진입장벽이 높습니다. 스마트폰과의 대결이나 극한 환경 테스트라는 '관심사 연결 고리'를 추가해 보세요.
+                    </p>
+                </div>
+
+                <!-- CCN 동심원 도달 범위 시각화 창 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-[#CBD5E1] flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <h3 class="text-base font-extrabold text-[#0F172A] flex items-center gap-2">
+                            <i data-lucide="target" class="w-5 h-5 text-[#DC2626]"></i>
+                            3. CCN 시청자 풀 도달 범위
+                        </h3>
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 bg-slate-100 text-[#0F172A] border border-[#CBD5E1] rounded-md">동심원 모델</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#334155] mb-2">
+                        바깥 원(<strong class="text-[#1D4ED8]">New 75점 이상</strong>)이 넓어질수록 100만 뷰 알고리즘 풀이 열립니다.
+                    </p>
+
+                    <!-- 인터랙티브 SVG 동심원 다이어그램 -->
+                    <div class="relative w-full max-w-[310px] aspect-square mx-auto my-1 flex items-center justify-center">
+                        <svg viewBox="0 0 380 380" class="w-full h-full overflow-visible">
+                            <!-- 가이드 점선 원 -->
+                            <circle cx="190" cy="190" r="172" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 6" />
+                            <circle cx="190" cy="190" r="120" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+                            
+                            <!-- New Circle -->
+                            <circle id="svg-ring-new" cx="190" cy="190" r="115" 
+                                fill="rgba(37, 99, 235, 0.14)" stroke="#2563EB" stroke-width="2.5" class="ccn-ring" />
+                            
+                            <!-- Casual Circle -->
+                            <circle id="svg-ring-casual" cx="190" cy="190" r="88" 
+                                fill="rgba(217, 119, 6, 0.18)" stroke="#D97706" stroke-width="2.5" class="ccn-ring" />
+                            
+                            <!-- Core Circle -->
+                            <circle id="svg-ring-core" cx="190" cy="190" r="58" 
+                                fill="rgba(220, 38, 38, 0.24)" stroke="#DC2626" stroke-width="3" class="ccn-ring" />
+
+                            <!-- New 라벨 배지 -->
+                            <g transform="translate(190, 26)">
+                                <rect x="-82" y="-16" width="164" height="32" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+                                <text id="svg-text-new" x="0" y="5" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800">신규 대중 NEW 35%</text>
+                            </g>
+
+                            <!-- Casual 라벨 배지 -->
+                            <g transform="translate(190, 96)">
+                                <rect x="-76" y="-16" width="152" height="32" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5"/>
+                                <text id="svg-text-casual" x="0" y="5" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800">관심층 CASUAL 58%</text>
+                            </g>
+
+                            <!-- 중앙 Core 라벨 배지 -->
+                            <g transform="translate(190, 190)">
+                                <rect x="-66" y="-18" width="132" height="36" rx="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+                                <text id="svg-text-core" x="0" y="5" text-anchor="middle" fill="#DC2626" font-size="14" font-weight="900">핵심 CORE 92%</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- 하단 요약 3칸 범례 -->
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-center">
+                        <div class="p-2 rounded-xl bg-red-50 border border-red-200">
+                            <div class="text-xs font-black text-[#DC2626]">Core 핵심</div>
+                            <div id="legend-core" class="text-sm font-black text-[#0F172A]">92%</div>
+                            <span id="mini-core" class="hidden">92점</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="text-xs font-black text-[#B45309]">Casual 관심</div>
+                            <div id="legend-casual" class="text-sm font-black text-[#0F172A]">58%</div>
+                            <span id="mini-casual" class="hidden">58점</span>
+                        </div>
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-200">
+                            <div class="text-xs font-black text-[#1D4ED8]">New 신규</div>
+                            <div id="legend-new" class="text-sm font-black text-[#0F172A]">35%</div>
+                            <span id="mini-new" class="hidden">35점</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- [3열 - 우측 4칸] 관심사 연결 고리(Bridge) 확장 기획안 3선 (모두 펼쳐진 상태로 즉시 확인) -->
+            <section id="col-expansion" class="lg:col-span-4 space-y-3">
+                <div class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-[#CBD5E1] flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="git-merge" class="w-5 h-5 text-[#DC2626] shrink-0"></i>
+                        <h3 class="text-base font-extrabold text-[#0F172A]">
+                            4. 관심사 연결 고리(Bridge) 확장안 3선
+                        </h3>
+                    </div>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-red-50 text-[#DC2626] border border-red-200 shrink-0">
+                        전체 펼침
+                    </span>
+                </div>
+
+                <!-- 3개 전략 카드 스택 (한눈에 다 열려 있으며 제목 즉시 복사 가능) -->
+                <div id="expansion-cards-container" class="space-y-3">
+                    <!-- 카드 1 -->
+                    <div class="bg-white rounded-2xl border-2 border-[#CBD5E1] shadow-sm hover:border-slate-400 transition overflow-hidden">
+                        <div class="bg-slate-100 px-4 py-2 border-b border-[#CBD5E1] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-[#1D4ED8]">전략 #1</span>
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1]">극단적 가격/스펙 비교</span>
+                            </div>
+                            <span class="text-xs font-extrabold text-[#1D4ED8]">New 도달 88% (+53%)</span>
+                        </div>
+                        <div class="p-3.5 space-y-2.5">
+                            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A] bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-300">
+                                <i data-lucide="link" class="w-3.5 h-3.5 text-[#B45309] shrink-0"></i>
+                                <span>연결 고리: 아이폰 카메라 vs 전문가 장비 대결</span>
+                            </div>
+                            
+                            <div class="flex items-start justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-300">
+                                <p class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                                    "아이폰 16 프로 vs 300만 원 천체 망원경, 안드로메다 은하를 찍으면 얼마나 다를까?"
+                                </p>
+                                <button onclick="copyIdeaText(this)" data-copy='아이폰 16 프로 vs 300만 원 천체 망원경, 안드로메다 은하를 찍으면 얼마나 다를까?' 
+                                    class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-xs font-extrabold text-[#0F172A] hover:text-[#DC2626] border border-[#CBD5E1] hover:border-[#DC2626] transition flex items-center gap-1 shrink-0 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> 복사
+                                </button>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                                <strong class="text-[#0F172A]">🎨 썸네일:</strong> 화면 반분할(Split): 왼쪽엔 스마트폰 화면 속 흐릿한 점('150만 원'), 오른쪽엔 선명한 보랏빛 은하수 사진('300만 원') 배치.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 카드 2 -->
+                    <div class="bg-white rounded-2xl border-2 border-[#CBD5E1] shadow-sm hover:border-slate-400 transition overflow-hidden">
+                        <div class="bg-slate-100 px-4 py-2 border-b border-[#CBD5E1] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-[#1D4ED8]">전략 #2</span>
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1]">극한 환경 챌린지</span>
+                            </div>
+                            <span class="text-xs font-extrabold text-[#1D4ED8]">New 도달 84% (+49%)</span>
+                        </div>
+                        <div class="p-3.5 space-y-2.5">
+                            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A] bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-300">
+                                <i data-lucide="link" class="w-3.5 h-3.5 text-[#B45309] shrink-0"></i>
+                                <span>연결 고리: 서울 도심 빛공해 한계 돌파 실험</span>
+                            </div>
+                            
+                            <div class="flex items-start justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-300">
+                                <p class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                                    "별이 하나도 안 보이는 강남 한복판 옥상에서 300만 원 망원경을 켜면 생기는 일"
+                                </p>
+                                <button onclick="copyIdeaText(this)" data-copy='별이 하나도 안 보이는 강남 한복판 옥상에서 300만 원 망원경을 켜면 생기는 일' 
+                                    class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-xs font-extrabold text-[#0F172A] hover:text-[#DC2626] border border-[#CBD5E1] hover:border-[#DC2626] transition flex items-center gap-1 shrink-0 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> 복사
+                                </button>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                                <strong class="text-[#0F172A]">🎨 썸네일:</strong> 화려한 서울 야경 빌딩 숲 옥상에 설치된 거대한 망원경과 하늘 위 선명한 붉은 성운 대비, '도심 속 불가능 도전' 강조.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 카드 3 -->
+                    <div class="bg-white rounded-2xl border-2 border-[#CBD5E1] shadow-sm hover:border-slate-400 transition overflow-hidden">
+                        <div class="bg-slate-100 px-4 py-2 border-b border-[#CBD5E1] flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-[#1D4ED8]">전략 #3</span>
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1]">시간 여행 & 스케일 충격</span>
+                            </div>
+                            <span class="text-xs font-extrabold text-[#1D4ED8]">New 도달 91% (+56%)</span>
+                        </div>
+                        <div class="p-3.5 space-y-2.5">
+                            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A] bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-300">
+                                <i data-lucide="link" class="w-3.5 h-3.5 text-[#B45309] shrink-0"></i>
+                                <span>연결 고리: 250만 년 전 과거의 빛 & 경외감</span>
+                            </div>
+                            
+                            <div class="flex items-start justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-300">
+                                <p class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                                    "인류가 태어나기도 전 출발한 빛을 내 방 베란다에서 직접 포착했습니다"
+                                </p>
+                                <button onclick="copyIdeaText(this)" data-copy='인류가 태어나기도 전 출발한 빛을 내 방 베란다에서 직접 포착했습니다' 
+                                    class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-xs font-extrabold text-[#0F172A] hover:text-[#DC2626] border border-[#CBD5E1] hover:border-[#DC2626] transition flex items-center gap-1 shrink-0 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> 복사
+                                </button>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                                <strong class="text-[#0F172A]">🎨 썸네일:</strong> 평범한 아파트 베란다 창문 밖으로 믿기지 않을 만큼 거대하고 선명하게 빛나는 안드로메다 은하가 떠 있는 초현실적 구도.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 슬림 푸터 -->
+    <footer class="bg-white text-[#334155] border-t border-[#E2E8F0] py-3 mt-4">
+        <div class="max-w-[1600px] w-full mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
+                <span>Paddy Galloway's <strong class="text-[#0F172A]">CCN Framework (Core · Casual · New)</strong> 기반 크리에이터 기획 대시보드</span>
+            </div>
+            <div>
+                <span id="footer-engine" class="font-bold text-[#0F172A]">내장 CCN 분석 엔진 · Gemini 3 Flash 연결 지원</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lucide 아이콘 초기화
+        lucide.createIcons();
+
+        // 현재 상태 관리 객체
+        let currentScores = {
+            core: 92,
+            casual: 58,
+            new: 35
+        };
+
+        // 예시 프리셋 데이터 (영상 핵심 사례 반영: 천체 사진, 농구 스튜디오 vs NBA 5경기, 유튜브 기본 설정 vs 첫 영상 폭발)
+        const PRESET_DATA = {
+            astro: {
+                category: "천체 사진 및 우주 관측",
+                topic: "300만 원짜리 천체 망원경 리뷰 및 안드로메다 은하 촬영법",
+                verdictBadge: "CORE 편중형 (니치 타겟)",
+                verdictTitle: "기존 열성 팬은 열광하지만, 일반 대중(New)이 클릭할 명분이 부족합니다.",
+                verdictSummary: "'망원경 리뷰'나 '촬영법'은 이미 천체 사진에 입문한 Core 시청자에게는 유익하지만, 우주에 막연한 호기심만 있는 Casual 시청자나 일반 대중(New)에게는 진입장벽이 높습니다. 스마트폰과의 대결이나 극한 환경 테스트라는 '관심사 연결 고리'를 추가해 보세요.",
+                scores: { core: 92, casual: 58, new: 35 },
+                reasons: {
+                    core: "채널의 본질인 천체 촬영 장비와 심우주(안드로메다) 관측을 직접 다루어 기존 구독자의 클릭률과 만족도가 매우 높습니다.",
+                    casual: "밤하늘이나 사진 촬영에 가벼운 호기심이 있는 시청자들에게 '300만 원짜리 장비의 결과물'은 어느 정도 호기심을 자극합니다.",
+                    new: "'망원경 리뷰 및 촬영법'이라는 튜토리얼식 접근은 우주에 관심이 없던 일반 시청자가 홈 피드에서 클릭할 확률이 낮습니다."
+                },
+                expansions: [
+                    {
+                        tag: "극단적 가격/스펙 비교",
+                        bridge: "아이폰 카메라 vs 전문가 장비 대결",
+                        title: "아이폰 16 프로 vs 300만 원 천체 망원경, 안드로메다 은하를 찍으면 얼마나 다를까?",
+                        thumbnail: "화면 반분할(Split): 왼쪽엔 스마트폰 화면 속 흐릿한 점(가격표 '150만 원'), 오른쪽엔 선명하고 화려한 보랏빛 은하수 사진(가격표 '300만 원') 배치.",
+                        newReach: "88% (+53%)"
+                    },
+                    {
+                        tag: "극한 환경 챌린지",
+                        bridge: "서울 도심 빛공해 한계 돌파 실험",
+                        title: "별이 하나도 안 보이는 강남 한복판 옥상에서 300만 원 망원경을 켜면 생기는 일",
+                        thumbnail: "화려한 서울 야경 빌딩 숲 옥상에 설치된 거대한 망원경 모습과 하늘 위 선명하게 포착된 붉은 성운 이미지, '도심 속 불가능 도전' 강조.",
+                        newReach: "84% (+49%)"
+                    },
+                    {
+                        tag: "시간 여행 & 스케일 충격",
+                        bridge: "250만 년 전 과거의 빛 & 경외감",
+                        title: "인류가 태어나기도 전 출발한 빛을 내 방 베란다에서 직접 포착했습니다",
+                        thumbnail: "평범한 아파트 베란다 창문 밖으로 믿기지 않을 만큼 거대하고 선명하게 빛나는 안드로메다 은하가 떠 있는 초현실적 구도.",
+                        newReach: "91% (+56%)"
+                    }
+                ]
+            },
+            basketball: {
+                category: "농구 콘텐츠 및 스포츠 엔터테인먼트",
+                topic: "우리 팀의 새로운 전용 농구 스튜디오 인테리어 및 장비 공개 투어",
+                verdictBadge: "CORE 전용 (대중성 부족)",
+                verdictTitle: "골수 구독자만 궁금해하는 채널 내부 소식이라 외부 유입이 어렵습니다.",
+                verdictSummary: "'새 스튜디오 공개'는 채널을 이미 사랑하는 Core 팬들에게만 의미 있는 주제입니다. 일반 대중(New)까지 폭발적으로 끌어들이려면 그 스튜디오를 배경으로 '50시간 동안 NBA 5경기 직관/챌린지' 같은 극한의 스토리텔링과 결합해야 합니다.",
+                scores: { core: 91, casual: 45, new: 22 },
+                reasons: {
+                    core: "채널의 성장 과정을 함께해 온 열성 팬들은 새로운 스튜디오와 장비 업그레이드를 진심으로 축하하며 시청합니다.",
+                    casual: "농구 콘텐츠를 가끔 보는 시청자에게는 단순한 공간 소개 영상이 다소 지루하게 느껴질 수 있습니다.",
+                    new: "채널을 처음 보는 대중 입장에서는 남의 사무실/스튜디오 구경을 클릭할 이유가 전혀 없습니다."
+                },
+                expansions: [
+                    {
+                        tag: "극한 시간 챌린지",
+                        bridge: "50시간 논스톱 NBA 5경기 챌린지",
+                        title: "새로 만든 농구 스튜디오에 갇혀서 50시간 동안 NBA 5경기를 연속으로 중계하면 생기는 일",
+                        thumbnail: "다크서클이 내려온 크리에이터 뒤로 대형 스크린 5개에 NBA 경기가 동시에 켜져 있고 '50시간 생존 도전' 타이머 표시.",
+                        newReach: "89% (+67%)"
+                    },
+                    {
+                        tag: "초고가 vs 초저가 실험",
+                        bridge: "억대 스마트 농구 코트 기술 검증",
+                        title: "이 농구 골대는 슛을 어떻게 던져도 무조건 들어갑니다 (자동 추적 백보드 실험)",
+                        thumbnail: "공이 림을 빗나가는 순간 백보드가 스스로 움직여 공을 빨아들이는 역동적인 장면과 놀라는 표정.",
+                        newReach: "92% (+70%)"
+                    },
+                    {
+                        tag: "대중 아이콘 연결",
+                        bridge: "NBA 슈퍼스타 훈련 루틴 체험",
+                        title: "NBA MVP가 매일 새벽 4시에 하는 지옥의 슈팅 훈련을 일반인이 똑같이 따라 해봤습니다",
+                        thumbnail: "새벽 4:00 시계 아이콘과 함께 땀에 젖어 쓰러진 모습 옆에 NBA 슈퍼스타의 슛 폼 비교 배치.",
+                        newReach: "86% (+64%)"
+                    }
+                ]
+            },
+            youtube: {
+                category: "유튜브 성장 전략 및 크리에이터 노하우",
+                topic: "유튜브 채널 개설 직후 반드시 해야 하는 기본 업로드 설정 가이드",
+                verdictBadge: "CORE/입문자 실무형",
+                verdictTitle: "초보 유튜버에게는 유익하나, 알고리즘 폭발을 부르는 호기심이 부족합니다.",
+                verdictSummary: "'기본 업로드 설정'은 당장 채널을 세팅하려는 소수의 입문자(Core)만 검색해서 봅니다. 수십만 명의 잠재적 크리에이터와 일반 시청자(New)를 사로잡으려면 '첫 영상이 알고리즘을 타며 조회수가 폭발하는 결정적 시점'을 해부하는 실험적 주제로 전환하세요.",
+                scores: { core: 88, casual: 56, new: 29 },
+                reasons: {
+                    core: "채널을 막 시작해 세팅법을 찾고 있는 기존 구독자들에게는 검색 유입이 꾸준히 발생하는 실용 주제입니다.",
+                    casual: "언젠가 유튜브를 해보고 싶다는 막연한 생각을 가진 직장인·학생층이 가볍게 볼 수 있습니다.",
+                    new: "유튜브 운영에 당장 관심이 없는 일반 시청자 홈 피드에서는 '설정 가이드'가 전혀 매력적으로 보이지 않습니다."
+                },
+                expansions: [
+                    {
+                        tag: "알고리즘 시점 해부",
+                        bridge: "첫 영상 조회수 폭발의 결정적 순간",
+                        title: "구독자 0명 새 채널의 첫 영상이 알고리즘을 타고 조회수가 폭발하는 정확한 시점 공개",
+                        thumbnail: "조회수 12회에서 수직 상승하며 50만 뷰를 돌파하는 실제 그래프와 빨간 화살표 '골든타임 포착' 강조.",
+                        newReach: "90% (+61%)"
+                    },
+                    {
+                        tag: "제로 베이스 실험",
+                        bridge: "무명 채널 7일 떡상 챌린지",
+                        title: "아무도 모르는 새 계정을 파서 딱 '이 3가지'만 적용했더니 7일 만에 100만 뷰가 터졌습니다",
+                        thumbnail: "새 채널 프로필 화면과 함께 '0명 → 100만 뷰' 변화 과정을 한눈에 보여주는 대비 구도.",
+                        newReach: "92% (+63%)"
+                    },
+                    {
+                        tag: "심리학 & 대중 행동",
+                        bridge: "인간의 클릭 심리 해킹",
+                        title: "우리가 유튜브를 켰을 때 나도 모르게 썸네일을 클릭하게 되는 심리학적 함정 3가지",
+                        thumbnail: "스마트폰 화면 속 빨간 재생 버튼에 자석처럼 끌려가는 사람의 실루엣과 시선 추적 히트맵 그래픽.",
+                        newReach: "87% (+58%)"
+                    }
+                ]
+            },
+            // 4번째 프리셋: 세훈 님의 'Focus on Jesus'(@on_Jesus-j2d) 실제 채널 데이터 기반 분석
+            // 근거: 구독자 5명 · 2026-12-16 올린 1시간 기도영상(youtu.be/xEpYWpzIWz8) 조회수 5회 · 첫 25초 쇼츠(youtube.com/shorts/yKZkGPo3mE0)
+            focusJesus: {
+                category: "기도·묵상 BGM (Focus on Jesus)",
+                topic: "1시간 잔잔한 기도 배경음악 롱폼 + 25초 쇼츠로 유입 만들기",
+                verdictBadge: "초기 채널 · New 잠재형 (Core 미형성)",
+                verdictTitle: "아직 Core 팬이 없으니, 주제의 넓은 수요를 쇼츠로 깨워 롱폼으로 묶어야 합니다.",
+                verdictSummary: "구독자 5명·롱폼 조회수 5회는 알고리즘이 아직 시청자 풀을 이 채널에 연결하지 않았다는 뜻입니다. 1시간 기도 BGM은 기도하는 사람만이 아니라 잠 못 드는 밤·공부·휴식이 필요한 일반 대중도 찾는 수요가 큰 주제라 New 잠재력은 높지만, 지금 제목·썸네일은 '기도'로만 보여 Core도 Casual도 쌓이지 않은 상태입니다. 25초 쇼츠로 첫 손님을 만들고, 롱폼 제목을 상황 키워드로 바꿔 쇼츠 시청자를 1시간 롱폼으로 보내는 순서가 맞습니다.",
+                scores: { core: 42, casual: 55, new: 60 },
+                reasons: {
+                    core: "구독자 5명·오늘 올린 1시간 기도영상 조회수 5회로 아직 채널을 다시 찾는 핵심 팬층이 없습니다. 다만 '1시간 잔잔한 기도 배경음악'은 채널이 계속 가야 할 본질 주제라서, 한 번이라도 들어온 시청자에게는 클릭·체류 이유가 분명한 40점대입니다.",
+                    casual: "기도·묵상·촛불 영상에 가벼운 관심이 있는 시청자는 제목만으로도 잠시 멈출 수 있습니다. 하지만 제목에 '수면·공부·새벽' 같은 상황 키워드가 없어 검색과 추천에서 더 넓게 걸리기에는 55점 수준입니다.",
+                    new: "수면·휴식·집중 BGM은 기도하지 않는 일반 대중도 매일 검색하는 큰 수요라 주제 자체의 대중성은 60점입니다. 다만 '기도'라는 단어와 예배 이미지만 내세우면 일반 대중은 썸네일에서 넘기므로, '잠 못 드는 밤' 같은 상황 언어로 바꾸는 전제가 붙습니다."
+                },
+                expansions: [
+                    {
+                        tag: "검색 수요 직접 공략",
+                        bridge: "잠 못 드는 밤 · 수면 BGM 검색 수요",
+                        title: "잠 못 드는 밤 3시간, 촛불 하나 켜고 잔잔한 기도 음악으로 마음 정리하기",
+                        thumbnail: "어두운 침실 창가에 놓인 촛불 하나가 화면 왼쪽 3분의 1을 차지하고, 오른쪽에 큰 흰 글씨 '잠 못 드는 밤 3시간', 그 아래 작은 글씨 '기도 BGM'. 하단에 '3:00:00' 타이머 숫자를 크게 배치하고 얼굴은 넣지 않아 수면·휴식 검색 결과에서도 눈에 띄게.",
+                        newReach: "74% (+14%)"
+                    },
+                    {
+                        tag: "쇼츠 → 롱폼 연결 실험 (하루 1편 × 30일)",
+                        bridge: "25초 쇼츠 훅으로 1시간 롱폼 이어보기",
+                        title: "25초만 틀어보세요, 마음이 가라앉는 촛불 기도 음악 (1시간 풀버전은 고정댓글에)",
+                        thumbnail: "세로 9:16 쇼츠 첫 화면: 흔들리는 촛불 클로즈업 위로 큰 글씨 '25초만 틀어보세요', 하단에 '1시간 풀버전 → 고정댓글' 표시. 쇼츠의 25초 장면을 롱폼 첫 25초와 똑같이 맞춰 쇼츠 시청자가 바로 롱폼으로 이어지게 연결.",
+                        newReach: "68% (+8%)"
+                    },
+                    {
+                        tag: "상황 카테고리 확장",
+                        bridge: "수면 · 공부 · 새벽기도 상황별 키워드",
+                        title: "공부가 안 될 때 틀어놓는 1시간 잔잔한 묵상 BGM (촛불 영상)",
+                        thumbnail: "책상 위 펼쳐진 책과 따뜻한 스탠드 조명, 창밖은 푸른 새벽빛. 상단에 큰 글씨 '공부·집중 1시간', 구석에 작은 배지 '새벽기도·수면 버전도'. '기도' 이미지를 앞세우지 않아 처음 보는 일반 대중도 클릭할 수 있는 구도.",
+                        newReach: "72% (+12%)"
+                    }
+                ]
+            }
+        };
+
+        // 알림 토스트 표시 함수 (alert() 미사용 원칙 준수)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                info: 'bg-slate-900 text-white border-slate-700',
+                success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
+                error: 'bg-rose-900 text-rose-50 border-rose-700'
+            };
+
+            const icons = {
+                info: 'info',
+                success: 'check-circle-2',
+                error: 'alert-circle'
+            };
+
+            toast.className = `${colors[type]} border px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type]}" class="w-4 h-4 shrink-0"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // 프리셋 불러오기 함수
+        function loadPreset(presetKey, options = {}) {
+            const data = PRESET_DATA[presetKey];
+            if (!data) return;
+
+            document.getElementById('channel-category').value = data.category;
+            document.getElementById('video-topic').value = data.topic;
+
+            renderAnalysisResult(data);
+            if (!options.silent) {
+                showToast(`'${data.category}' 사례 프리셋을 불러왔습니다.`, 'success');
+            }
+        }
+
+        // 동심원 다이어그램 및 점수 UI 업데이트 함수
+        function updateVisuals(scores) {
+            currentScores = { ...scores };
+
+            // 1. 슬라이더, 숫자 라벨, 하단 범례 동기화
+            ['core', 'casual', 'new'].forEach(key => {
+                const val = Math.max(10, Math.min(100, Number(scores[key])));
+                document.getElementById(`slider-${key}`).value = val;
+                document.getElementById(`score-label-${key}`).textContent = val;
+                document.getElementById(`mini-${key}`).textContent = `${val}점`;
+                const legendEl = document.getElementById(`legend-${key}`);
+                if (legendEl) legendEl.textContent = `${val}%`;
+            });
+
+            // 2. 종합 바이럴 확장 잠재력 점수 계산 (New와 Casual에 가중치 부여)
+            const potentialScore = Math.round((scores.core * 0.25) + (scores.casual * 0.35) + (scores.new * 0.40));
+            document.getElementById('total-potential-score').textContent = potentialScore;
+
+            // 3. SVG 동심원 반지름 계산 (중심 190, 190 기준)
+            const rCore = 42 + (scores.core / 100) * 24;
+            const rCasual = rCore + 18 + (scores.casual / 100) * 32;
+            const rNew = Math.min(172, rCasual + 18 + (scores.new / 100) * 40);
+
+            document.getElementById('svg-ring-core').setAttribute('r', rCore.toFixed(1));
+            document.getElementById('svg-ring-casual').setAttribute('r', rCasual.toFixed(1));
+            document.getElementById('svg-ring-new').setAttribute('r', rNew.toFixed(1));
+
+            // SVG 텍스트 업데이트 (한글 + 영문 고대비 라벨)
+            document.getElementById('svg-text-core').textContent = `핵심 CORE ${scores.core}%`;
+            document.getElementById('svg-text-casual').textContent = `관심층 CASUAL ${scores.casual}%`;
+            document.getElementById('svg-text-new').textContent = `신규 대중 NEW ${scores.new}%`;
+        }
+
+        // 사용자가 슬라이더를 직접 움직일 때 호출
+        function manualUpdateScore(type, value) {
+            currentScores[type] = Number(value);
+            updateVisuals(currentScores);
+        }
+
+        // 전체 분석 결과 렌더링 함수
+        function renderAnalysisResult(data) {
+            document.getElementById('verdict-badge').textContent = data.verdictBadge;
+            document.getElementById('analyzed-topic-label').textContent = `분석 주제: ${data.topic}`;
+            document.getElementById('verdict-title').textContent = data.verdictTitle;
+            document.getElementById('verdict-summary').textContent = data.verdictSummary;
+
+            document.getElementById('reason-core').textContent = data.reasons.core;
+            document.getElementById('reason-casual').textContent = data.reasons.casual;
+            document.getElementById('reason-new').textContent = data.reasons.new;
+
+            updateVisuals(data.scores);
+
+            // 확장 아이디어 3가지 카드 렌더링 (풀-와이드 우측 컬럼용 컴팩트 전체 펼침 카드)
+            const container = document.getElementById('expansion-cards-container');
+            container.innerHTML = data.expansions.map((item, idx) => `
+                <div class="bg-white rounded-2xl border-2 border-[#CBD5E1] shadow-sm hover:border-slate-400 transition overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-2 border-b border-[#CBD5E1] flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-black text-[#1D4ED8]">전략 #${idx + 1}</span>
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1]">${escapeHtml(item.tag)}</span>
+                        </div>
+                        <span class="text-xs font-extrabold text-[#1D4ED8]">New 도달 ${escapeHtml(item.newReach)}</span>
+                    </div>
+                    <div class="p-3.5 space-y-2.5">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A] bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-300">
+                            <i data-lucide="link" class="w-3.5 h-3.5 text-[#B45309] shrink-0"></i>
+                            <span>연결 고리: ${escapeHtml(item.bridge)}</span>
+                        </div>
+                        
+                        <div class="flex items-start justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-300">
+                            <p class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                                "${escapeHtml(item.title)}"
+                            </p>
+                            <button onclick="copyIdeaText(this)" data-copy="${escapeHtml(item.title)}" 
+                                class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-xs font-extrabold text-[#0F172A] hover:text-[#DC2626] border border-[#CBD5E1] hover:border-[#DC2626] transition flex items-center gap-1 shrink-0 cursor-pointer">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 복사
+                            </button>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                            <strong class="text-[#0F172A]">🎨 썸네일:</strong> ${escapeHtml(item.thumbnail)}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // XSS 방지용 이스케이프 헬퍼
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // 클립보드 복사 함수 (execCommand 사용 필수 규칙 준수)
+        function copyIdeaText(btn) {
+            const textToCopy = btn.getAttribute('data-copy');
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('리라이팅된 유튜브 제목이 클립보드에 복사되었습니다!', 'success');
+            } catch (err) {
+                showToast('복사에 실패했습니다. 직접 드래그하여 복사해 주세요.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 지수 백오프를 포함한 Gemini API 호출 함수
+        async function fetchWithRetry(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // ─────────────────────────────────────────────────────────────
+        // Gemini API 키 설정
+        // - 지금은 비워 두어도 내장 분석 엔진으로 버튼이 정상 동작합니다.
+        // - 나중에 실시간 Gemini 3 Flash 분석을 쓰려면:
+        //   (1) AI Studio에서 발급받은 키를 아래 GEMINI_API_KEY에 넣거나,
+        //   (2) 브라우저 개발자도구 콘솔에서
+        //       localStorage.setItem('ccn_gemini_api_key', '발급받은 키')
+        //       를 실행하세요. (키가 있으면 analyzeTopicWithGemini()가 자동으로 Gemini 경로를 탑니다.)
+        // ※ 발급한 키를 공개 저장소(GitHub Pages) 코드에 커밋하지 마세요.
+        // ─────────────────────────────────────────────────────────────
+        const GEMINI_API_KEY = ""; // 비워 두면 내장 분석 모드
+
+        function getGeminiApiKey() {
+            if (typeof GEMINI_API_KEY === 'string' && GEMINI_API_KEY.trim()) return GEMINI_API_KEY.trim();
+            try {
+                return (localStorage.getItem('ccn_gemini_api_key') || '').trim();
+            } catch (e) {
+                return '';
+            }
+        }
+
+        // 화면 곳곳의 모드 표시를 키 유무에 맞게 갱신
+        function updateModeLabels() {
+            const hasKey = !!getGeminiApiKey();
+            const modeLabel = document.getElementById('analysis-mode-label');
+            if (modeLabel) modeLabel.textContent = hasKey ? 'AI 실시간 진단' : '내장 분석 모드';
+            const helper = document.getElementById('analyze-helper');
+            if (helper) {
+                helper.textContent = hasKey
+                    ? 'Gemini 3 Flash가 연결되어 입력한 주제를 실시간으로 진단합니다.'
+                    : 'API 키 없이도 버튼을 누르면 내장 분석 엔진이 결과 카드를 채웁니다. 상단 사례 버튼으로도 바로 열 수 있습니다.';
+            }
+            const footerEngine = document.getElementById('footer-engine');
+            if (footerEngine) {
+                footerEngine.textContent = hasKey
+                    ? 'Powered by Gemini 3 Flash AI'
+                    : '내장 CCN 분석 엔진 · Gemini 3 Flash 연결 지원';
+            }
+        }
+
+        // ─────────────────────────────────────────────────────────────
+        // 내장 분석 엔진 (API 키가 없을 때 Gemini 대신 로컬에서 결과 생성)
+        // ─────────────────────────────────────────────────────────────
+        const LOCAL_PRESET_RULES = [
+            { key: 'focusJesus', words: ['기도', '묵상', '찬양', '예배', '촛불', '기독', '예수', '성경', '수면', '잠', '힐링', '명상', 'bgm'] },
+            { key: 'astro', words: ['천체', '우주', '망원경', '은하', '천문', '성운', '별'] },
+            { key: 'basketball', words: ['농구', 'nba', '림', '슛'] },
+            { key: 'youtube', words: ['유튜브', '크리에이터', '조회수', '알고리즘', '구독자', '쇼츠', '썸네일'] }
+        ];
+
+        function clampScore(n) {
+            return Math.max(10, Math.min(100, Math.round(n)));
+        }
+
+        function buildLocalAnalysis(category, topic) {
+            const haystack = `${category} ${topic}`.toLowerCase();
+            let bestKey = null;
+            let bestHits = 0;
+            LOCAL_PRESET_RULES.forEach(rule => {
+                const hits = rule.words.filter(w => haystack.includes(w)).length;
+                if (hits > bestHits) {
+                    bestHits = hits;
+                    bestKey = rule.key;
+                }
+            });
+
+            if (bestKey && bestHits > 0) {
+                // 입력 주제와 가까운 내장 사례의 검증된 진단 데이터를 그대로 사용
+                const base = JSON.parse(JSON.stringify(PRESET_DATA[bestKey]));
+                base.topic = topic;
+                return base;
+            }
+            return buildGenericLocalAnalysis(category, topic);
+        }
+
+        function buildGenericLocalAnalysis(category, topic) {
+            const text = `${category} ${topic}`.toLowerCase();
+            let core = 55, casual = 52, newScore = 46;
+            if (/비교|vs|가격|만원|원|저가|고가/.test(text)) newScore += 10;
+            if (/챌린지|도전|실험|일주일|30일|24시간|시간/.test(text)) newScore += 8;
+            if (/리뷰|방법|가이드|튜토리얼|설정|노하우|강좌/.test(text)) { core += 12; newScore -= 6; }
+            if (/잠|수면|공부|집중|운동|다이어트|돈|수익/.test(text)) newScore += 8;
+            if (/언박싱|신제품|장비|출시/.test(text)) casual += 6;
+
+            core = clampScore(core);
+            casual = clampScore(casual);
+            newScore = clampScore(newScore);
+            const potential = Math.round(core * 0.25 + casual * 0.35 + newScore * 0.40);
+
+            const verdictBadge = newScore >= 70
+                ? '대중 바이럴 잠재형'
+                : (core >= 75 && newScore < 45 ? 'CORE 편중형 (니치 타겟)' : '성장 가능형 (브릿지 필요)');
+            const verdictTitle = newScore >= 65
+                ? `'${topic}'은(는) 대중 유입의 문이 열려 있습니다. 제목과 썸네일에서 연결 고리를 더 선명하게 보여 주세요.`
+                : `'${topic}'은(는) 내 채널 안에서만 통하거나, 일반 대중이 클릭할 이유가 약합니다. 관심사 연결 고리(Bridge)가 필요합니다.`;
+            const verdictSummary = `입력하신 주제를 내장 CCN 분석 엔진으로 진단한 결과입니다 (Core ${core}·Casual ${casual}·New ${newScore}, 확장 잠재력 ${potential}/100). ${newScore < 70 ? '좁은 주제일수록 가격 비교·극한 실험·대중 관심사와의 연결 고리를 제목에 넣어야 New 시청자 풀이 열립니다.' : '지금 방향은 좋습니다. 다만 기존 Core 시청자가 다시 찾을 이유도 함께 넣어야 구독 전환이 됩니다.'} 실시간 Gemini 정밀 분석은 API 키를 연결하면 사용할 수 있습니다.`;
+
+            const reach1 = Math.min(95, newScore + 25);
+            const reach2 = Math.min(95, newScore + 18);
+            const reach3 = Math.min(95, newScore + 20);
+            const delta = v => Math.max(1, v - newScore);
+
+            return {
+                category: category,
+                topic: topic,
+                verdictBadge: verdictBadge,
+                verdictTitle: verdictTitle,
+                verdictSummary: verdictSummary,
+                scores: { core: core, casual: casual, new: newScore },
+                reasons: {
+                    core: `채널을 이미 찾아온 핵심 시청자 입장에서는 '${topic}'이(가) 채널의 본래 주제와 얼마나 맞닿아 있는지가 관건입니다.`,
+                    casual: `'${category}'에 가벼운 관심만 있는 시청자도 제목과 썸네일에 상황 설명이 보이면 클릭할 수 있습니다.`,
+                    new: `이 채널을 처음 보는 일반 대중은 '${topic}'만으로는 클릭할 이유가 약합니다. 가격 비교·극한 실험 같은 연결 고리를 제목에 드러내세요.`
+                },
+                expansions: [
+                    {
+                        tag: '초저가 vs 최고가 비교',
+                        bridge: '누구나 아는 기준과의 비교',
+                        title: `${topic}, 0원 버전과 최고가 버전을 같은 조건에서 비교해 봤습니다`,
+                        thumbnail: `화면 반분할: 왼쪽에 저가·기본 버전, 오른쪽에 고가·프리미엄 버전을 나란히 두고 가운데 큰 'VS' 배지. 상단에 결과 차이를 숫자 한 줄로 크게 표시.`,
+                        newReach: `${reach1}% (+${delta(reach1)}%)`
+                    },
+                    {
+                        tag: '극한 조건 실험',
+                        bridge: '일주일 매일 도전 챌린지',
+                        title: `${topic}, 일주일 동안 매일 해봤더니 벌어진 일`,
+                        thumbnail: `타이머 'D-7'과 달력 그래픽 위에 실험 전·후 결과를 좌우로 대비 배치. 얼굴 표정보다 결과 수치를 크게 보여 주는 구도.`,
+                        newReach: `${reach2}% (+${delta(reach2)}%)`
+                    },
+                    {
+                        tag: '상황 키워드 확장',
+                        bridge: '수면·공부·직장인 관심사 연결',
+                        title: `잠들기 전 10분, ${topic}(으)로 하루를 정리해 봤습니다`,
+                        thumbnail: `어두운 방 침대 옆 스마트폰 화면에 핵심 장면을 크게 띄우고 '잠들기 전 10분' 문구, 따뜻한 조명 톤으로 정리한 구도.`,
+                        newReach: `${reach3}% (+${delta(reach3)}%)`
+                    }
+                ]
+            };
+        }
+
+        // AI CCN 전략 정밀 분석 실행 함수
+        async function analyzeTopicWithGemini() {
+            const category = document.getElementById('channel-category').value.trim();
+            const topic = document.getElementById('video-topic').value.trim();
+
+            if (!category || !topic) {
+                showToast('채널 카테고리와 기획 중인 영상 주제를 모두 입력해 주세요.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('analyze-btn');
+            const originalBtnHtml = btn.innerHTML;
+            btn.disabled = true;
+
+            // API 키가 없으면 Gemini를 호출하지 않고 내장 분석 엔진으로 결과를 채운다 (오류·무한 로딩 방지)
+            const apiKey = getGeminiApiKey();
+            if (!apiKey) {
+                const labelEl = document.getElementById('analyze-btn-label');
+                if (labelEl) labelEl.textContent = '내장 분석 엔진으로 진단 중...';
+                await new Promise(resolve => setTimeout(resolve, 350));
+                try {
+                    const localData = buildLocalAnalysis(category, topic);
+                    renderAnalysisResult(localData);
+                    showToast('내장 분석 엔진으로 결과 카드를 만들었습니다. (Gemini 실시간 분석은 API 키 연결 시)', 'success');
+                    document.getElementById('verdict-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } catch (error) {
+                    showToast('내장 분석 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnHtml;
+                    updateModeLabels();
+                    lucide.createIcons();
+                }
+                return;
+            }
+
+            btn.innerHTML = `<div class="loader"></div><span>패디 갤러웨이 CCN 프레임워크 분석 중...</span>`;
+
+            const systemPrompt = `당신은 세계 최고의 유튜브 전략가 패디 갤러웨이(Paddy Galloway)의 'CCN 전략(Core, Casual, New)'을 마스터한 유튜브 기획 총괄 디렉터입니다.
+사용자가 입력한 [채널 카테고리]와 [기획 중인 영상 주제]를 분석하여 다음 규칙에 따라 정밀 진단하고 확장 전략을 JSON으로 반환하세요.
+
+[CCN 프레임워크 핵심 기준]
+1. Core (핵심 시청자): 채널의 기존 열성 구독자가 열광할 주제인가? (10~100점)
+2. Casual (관심 시청자): 이 분야에 가벼운 호기심이 있는 라이트 시청자도 클릭할 주제인가? (10~100점)
+3. New (신규 대중 시청자): 이 채널과 해당 분야를 전혀 모르는 일반 대중도 홈 피드에서 호기심을 느끼고 클릭할 주제인가? (10~100점)
+
+[시청자 풀 확장 전략(Bridge) 원칙]
+좁거나 전문적인 주제는 반드시 다른 대중적 집단의 관심사(돈/가격 비교, 극한 실험/챌린지, 대중문화/유명인 연결, 시간/스케일 충격, 심리적 호기심 등)와 연결 고리(Bridge)를 만들어야 알고리즘이 폭발합니다.
+반드시 한국어로 자연스럽고 클릭률(CTR)이 폭발할 만한 매력적인 제목과 구체적인 썸네일 구도를 제안하세요.`;
+
+            const userQuery = `채널 카테고리: "${category}"
+기획 중인 영상 주제: "${topic}"
+
+위 영상 주제를 CCN 프레임워크로 정밀 진단하고, 시청자 풀을 확장할 수 있는 브릿지(Bridge) 전략 3가지를 제안해 주세요.`;
+
+            // 아래 Gemini 경로는 GEMINI_API_KEY(또는 localStorage 'ccn_gemini_api_key')가 있을 때만 실행됩니다.
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            verdictBadge: { type: "STRING", description: "예: CORE 편중형 (니치 타겟), 균형 잡힌 확장형, 대중 바이럴 잠재형 등 짧은 배지 텍스트" },
+                            verdictTitle: { type: "STRING", description: "한 줄 핵심 진단 헤드라인" },
+                            verdictSummary: { type: "STRING", description: "2~3문장의 구체적인 도달 범위 진단 및 개선 방향 요약" },
+                            scores: {
+                                type: "OBJECT",
+                                properties: {
+                                    core: { type: "INTEGER" },
+                                    casual: { type: "INTEGER" },
+                                    new: { type: "INTEGER" }
+                                },
+                                required: ["core", "casual", "new"]
+                            },
+                            reasons: {
+                                type: "OBJECT",
+                                properties: {
+                                    core: { type: "STRING", description: "기존 시청자(Core) 관점 점수 근거 1~2문장" },
+                                    casual: { type: "STRING", description: "관심 시청자(Casual) 관점 점수 근거 1~2문장" },
+                                    new: { type: "STRING", description: "신규 대중 시청자(New) 관점 점수 근거 1~2문장" }
+                                },
+                                required: ["core", "casual", "new"]
+                            },
+                            expansions: {
+                                type: "ARRAY",
+                                description: "시청자 풀 확장을 위한 3가지 브릿지 기획안",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        tag: { type: "STRING", description: "전략 유형 태그 (예: 가격 비교, 극한 챌린지, 대중문화 연결)" },
+                                        bridge: { type: "STRING", description: "연결된 대중적 관심사 키워드" },
+                                        title: { type: "STRING", description: "클릭을 유도하는 고효율 리라이팅 유튜브 제목" },
+                                        thumbnail: { type: "STRING", description: "시각적 대비와 호기심을 자극하는 구체적인 썸네일 컨셉 설명" },
+                                        newReach: { type: "STRING", description: "예상 New 도달률 변화 (예: 89% (+52%))" }
+                                    },
+                                    required: ["tag", "bridge", "title", "thumbnail", "newReach"]
+                                }
+                            }
+                        },
+                        required: ["verdictBadge", "verdictTitle", "verdictSummary", "scores", "reasons", "expansions"]
+                    }
+                }
+            };
+
+            try {
+                const result = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!jsonText) {
+                    throw new Error("응답 데이터가 비어 있습니다.");
+                }
+
+                const parsedData = JSON.parse(jsonText);
+                parsedData.topic = topic;
+
+                renderAnalysisResult(parsedData);
+                showToast('AI CCN 전략 정밀 분석이 완료되었습니다!', 'success');
+
+                // 결과 영역으로 부드럽게 스크롤
+                document.getElementById('verdict-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            } catch (error) {
+                showToast('AI 분석 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도하거나 상단 예시 프리셋을 활용해 보세요.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+                updateModeLabels();
+                lucide.createIcons();
+            }
+        }
+
+        // 초기 로드 시: Focus on Jesus 분석을 기본 화면으로 열고, 키 유무에 맞는 모드 표시 적용
+        window.addEventListener('DOMContentLoaded', () => {
+            updateVisuals(currentScores);
+            updateModeLabels();
+            loadPreset('focusJesus', { silent: true });
+        });
+    </script>
+</body>
+</html>
