@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>은혜담은교회 | 예배 안내 · 이번 주 주보 · 새가족 환영</title>
+<meta name="description" content="예배 시간과 이번 주 주보, 설교 영상, 새가족 등록과 기도제목을 휴대폰 한 화면에서. 주일 1·2부 예배 안내. (샘플 데모 페이지)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="은혜담은교회 | 예배 안내 · 이번 주 주보 · 새가족 환영">
+<meta property="og:description" content="이번 주 주보와 예배 시간, 설교 영상, 새가족 등록까지. 교인과 새가족이 폰으로 한 번에 보는 교회 홈페이지.">
+<meta property="og:image" content="https://sehoon303-se.github.io/juborang-logo/promo-church/assets/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A16207'/%3E%3Cpath d='M32 14v36M20 26h24' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#FFFFFF;
+  --surface:#F7F8FA;
+  --cream:#FDF9F1;
+  --ink:#111827;
+  --ink-2:#4B5563;
+  --ink-3:#9CA3AF;
+  --line:#E7E3DA;
+  --accent:#A16207;
+  --accent-dark:#854D0E;
+  --accent-soft:#FDF6E7;
+  --gold:#C8A24A;
+  --ok:#0F9D58;
+  --radius:18px;
+  --bar:86px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.68;-webkit-font-smoothing:antialiased;word-break:keep-all;
+  padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));
+}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;position:relative}
+@media (min-width:720px){
+  body{background:#F0EDE6}
+  .wrap{background:var(--bg);min-height:100vh;box-shadow:0 0 0 1px rgba(17,24,39,.06),0 30px 70px -34px rgba(17,24,39,.3)}
+}
+
+/* 데모 띠 */
+.demo-bar{display:flex;gap:8px;align-items:center;padding:8px 14px;background:#2A2420;color:#fff;font-size:11.5px;letter-spacing:-.01em;line-height:1.5}
+.demo-bar b{color:#F2CE83;font-weight:800}
+.demo-bar .close{margin-left:auto;color:#A8A29E;font-size:15px;line-height:1;padding:4px 6px}
+.demo-bar[hidden]{display:none}
+
+/* 히어로 */
+.hero{position:relative;background:#fff}
+.hero-media{position:relative;height:clamp(200px,56vw,262px);overflow:hidden;background:#F4F1EA}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 52%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 50%,rgba(255,255,255,.8) 86%,#fff 100%)}
+.hero-badge{position:absolute;left:20px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid #F0E1C4;box-shadow:0 8px 20px -12px rgba(20,15,10,.5);color:var(--accent-dark);font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:#E0A800;box-shadow:0 0 0 3px rgba(224,168,0,.18);font-style:normal}
+.hero-inner{padding:16px 20px 2px}
+.hero h1{margin:0 0 6px;font-size:30px;line-height:1.26;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.hero h1 span{display:block;font-size:14.5px;font-weight:800;color:var(--accent-dark);letter-spacing:-.01em;margin-top:7px}
+.hero p{margin:0 0 18px;font-size:14px;line-height:1.62;color:var(--ink-2);max-width:24em;letter-spacing:-.01em}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:50px;padding:0 18px;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-.02em;
+  transition:transform .12s ease,background .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(161,98,7,.65)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(6px)}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-soft{background:var(--accent-soft);color:var(--accent-dark);border:1.5px solid #F0DFBB}
+.btn-block{width:100%}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 시트 */
+.sheet{position:relative;z-index:3;background:var(--bg)}
+
+/* 다음 예배 카드 */
+.next{padding:18px 20px 0}
+.next-card{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;border:1px solid var(--line);background:var(--cream)}
+.next-ico{flex:none;width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid #F0DFBB;display:flex;align-items:center;justify-content:center}
+.next-ico svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.next-body{min-width:0}
+.next-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--accent-dark);letter-spacing:.02em}
+.next-label i{width:6px;height:6px;border-radius:50%;background:#F59F00;box-shadow:0 0 0 3px rgba(245,159,0,.18)}
+.next-body b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-body span{display:block;font-size:12px;color:var(--ink-2);font-weight:600}
+
+/* 섹션 */
+section{padding:36px 20px 0}
+.eyebrow{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent-dark);margin-bottom:6px}
+h2{margin:0 0 6px;font-size:22px;line-height:1.34;font-weight:800;letter-spacing:-.035em}
+.lead{margin:0 0 18px;font-size:14px;color:var(--ink-2);letter-spacing:-.01em}
+
+/* 점프 내비 */
+.jump{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.jump-row{display:flex;gap:6px;overflow-x:auto;padding:9px 14px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%)}
+.jump-row::-webkit-scrollbar{display:none}
+.jump a{flex:none;padding:8px 13px;border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:700;letter-spacing:-.02em;border:1px solid transparent;min-height:36px;display:inline-flex;align-items:center}
+.jump a.active{background:var(--accent-soft);color:var(--accent-dark);border-color:#F0DFBB}
+
+/* 예배 시간표 */
+.worship-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.worship{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.worship.now{border-color:#E8C87A;background:var(--cream)}
+.worship .when{flex:none;width:82px}
+.worship .when b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.worship .when span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:700}
+.worship .what{min-width:0;flex:1}
+.worship .what b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em}
+.worship .what span{display:block;font-size:12px;color:var(--ink-2);margin-top:1px}
+.worship .place{flex:none;font-size:11px;font-weight:700;color:var(--ink-3);text-align:right;line-height:1.4}
+.notice-line{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface);font-size:12px;color:var(--ink-2);line-height:1.6}
+.notice-line b{color:var(--ink)}
+
+/* 주보 */
+.bulletin{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 10px 26px -22px rgba(17,24,39,.5)}
+.bulletin-head{position:relative;padding:20px 18px 16px;background:var(--cream);border-bottom:1px solid #F0E7D5;text-align:center}
+.bulletin-head::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#C8A24A,#E6CB93,#C8A24A)}
+.bulletin-head .church{font-size:11.5px;font-weight:800;letter-spacing:.22em;color:var(--accent-dark)}
+.bulletin-head h3{margin:6px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.bulletin-head p{margin:0;font-size:11.5px;color:var(--ink-3);font-weight:700}
+.week-tabs{display:flex;gap:6px;padding:12px 14px 0;background:#fff}
+.week-tab{flex:1;min-height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
+.week-tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.sec-tabs{display:flex;gap:4px;padding:12px 14px 0;border-bottom:1px solid var(--line);background:#fff}
+.sec-tab{padding:0 12px;min-height:44px;font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:-.02em;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.sec-tab[aria-selected="true"]{color:var(--accent-dark);border-bottom-color:var(--accent)}
+.bulletin-body{padding:4px 16px 16px}
+.bsec{display:none}
+.bsec.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.order{list-style:none;margin:0;padding:0}
+.order li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px dashed #EDE7DA;font-size:13.5px}
+.order li:last-child{border-bottom:0}
+.order .role{flex:none;width:64px;color:var(--ink-3);font-size:11.5px;font-weight:700}
+.order .item{font-weight:700;letter-spacing:-.01em}
+.order .item small{display:block;font-size:12px;color:var(--ink-2);font-weight:600}
+.bnote{margin:0;padding:0;list-style:none}
+.bnote li{position:relative;padding:0 0 0 22px;margin:0 0 11px;font-size:13px;line-height:1.62;color:var(--ink-2)}
+.bnote li:last-child{margin-bottom:0}
+.bnote li::before{content:"";position:absolute;left:6px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.bnote b{color:var(--ink);font-weight:800}
+.memory{margin:6px 0 0;padding:16px 16px 14px;border-radius:14px;background:var(--cream);border:1px solid #F0E7D5;text-align:center}
+.memory .ref{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent-dark);letter-spacing:.04em;margin-bottom:6px}
+.memory p{margin:0;font-size:14.5px;font-weight:700;line-height:1.8;letter-spacing:-.01em;color:var(--ink)}
+.bulletin-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px;border-top:1px solid var(--line);background:#FBFCFD;font-size:11px;color:var(--ink-3);font-weight:600;line-height:1.5}
+.bulletin-foot button{flex:none;font-size:11.5px;font-weight:800;color:var(--accent-dark);padding:6px 4px;min-height:32px}
+.bulletin-note{margin:10px 0 0;font-size:11px;color:var(--ink-3);line-height:1.6}
+
+/* 설교 */
+.sermon{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#111}
+.sermon img{width:100%;height:196px;object-fit:cover;opacity:.94}
+.sermon::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,5,.05) 30%,rgba(10,8,5,.82) 100%)}
+.sermon-meta{position:absolute;inset:auto 0 0 0;z-index:2;padding:16px;color:#fff}
+.sermon-meta .date{font-size:11px;font-weight:800;color:#F2CE83;letter-spacing:.04em}
+.sermon-meta b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.sermon-meta span{font-size:12px;color:rgba(255,255,255,.85);font-weight:600}
+.play{position:absolute;z-index:3;left:50%;top:33%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.play svg{width:22px;height:22px;fill:var(--accent-dark);stroke:none;margin-left:3px}
+.sermon-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sermon-list li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:13px}
+.sermon-list .n{flex:none;width:26px;height:26px;border-radius:9px;background:var(--surface);color:var(--ink-3);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sermon-list b{font-weight:700;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sermon-list .d{margin-left:auto;flex:none;font-size:11.5px;color:var(--ink-3);font-weight:700}
+.sermon-list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:26px}
+
+/* 폼 */
+.form-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,#FFFDF8,#FFFFFF 38%);padding:18px}
+.seg{display:flex;gap:6px;padding:4px;background:var(--surface);border-radius:14px;margin-bottom:16px}
+.seg button{flex:1;min-height:46px;border-radius:11px;font-size:13.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
+.seg button[aria-selected="true"]{background:#fff;color:var(--accent-dark);box-shadow:0 2px 8px rgba(17,24,39,.08)}
+.field{margin-bottom:14px}
+.field>label,.field .label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;letter-spacing:-.02em;margin-bottom:7px}
+.field .req{color:var(--accent);font-size:12px}
+.field .hint{font-size:11.5px;color:var(--ink-3);font-weight:600;margin:0 0 7px}
+.control{width:100%;min-height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-size:16px;font-weight:600;letter-spacing:-.01em;outline:none;transition:border-color .15s,box-shadow .15s;appearance:none}
+select.control{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+textarea.control{min-height:104px;padding:13px 14px;line-height:1.6;resize:vertical}
+.control:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.12)}
+.control.bad{border-color:#E03131;box-shadow:0 0 0 4px rgba(224,49,49,.1)}
+.err{display:none;margin:6px 0 0;font-size:11.5px;font-weight:700;color:#C92A2A}
+.err.on{display:block}
+.form-foot{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.55}
+.form-foot svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--ink-3);fill:none;stroke-width:1.8}
+.form-submit{margin-top:14px}
+.hidden{display:none!important}
+
+/* 오시는 길 */
+.map-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.map-canvas{position:relative;height:170px;background:
+  linear-gradient(90deg,transparent 0 44%,#EFEDE6 44% 48%,transparent 48%),
+  linear-gradient(180deg,transparent 0 58%,#EFEDE6 58% 62%,transparent 62%),
+  repeating-linear-gradient(90deg,#F7F5F0 0 38px,#F1EEE7 38px 39px);
+}
+.map-canvas .block{position:absolute;border-radius:8px;background:#EAE6DC}
+.map-canvas .b1{left:8%;top:12%;width:28%;height:32%}
+.map-canvas .b2{right:9%;top:14%;width:26%;height:24%}
+.map-canvas .b3{left:15%;bottom:12%;width:22%;height:18%}
+.map-canvas .b4{right:13%;bottom:10%;width:22%;height:20%}
+.map-pin{position:absolute;left:48%;top:56%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.map-pin .pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--accent);box-shadow:0 6px 14px rgba(161,98,7,.4);display:flex;align-items:center;justify-content:center}
+.map-pin .pin svg{transform:rotate(45deg);width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.map-pin .tag{margin-top:6px;padding:3px 8px;border-radius:7px;background:#2A2420;color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap}
+.map-canvas .watermark{position:absolute;right:8px;bottom:6px;font-size:9.5px;color:#B3ADA2;font-weight:700;letter-spacing:.02em}
+.map-body{padding:16px}
+.addr-row{display:flex;gap:10px;align-items:flex-start}
+.addr-row svg{width:18px;height:18px;flex:none;margin-top:2px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.addr-row b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.addr-row span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.info-grid{display:grid;gap:8px;margin:14px 0 0}
+.info-row{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;background:var(--surface);font-size:12.5px;line-height:1.55}
+.info-row b{flex:none;width:58px;color:var(--ink-3);font-weight:700;font-size:12px}
+.info-row span{color:var(--ink);font-weight:600}
+.map-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.map-actions .btn{min-height:48px;font-size:14px}
+
+/* 푸터·고정바 */
+.foot{padding:30px 20px 28px;text-align:center}
+.foot p{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+.foot b{color:var(--ink-2)}
+.foot .demo-note{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:8px;background:var(--surface);font-size:11px;font-weight:700;color:var(--ink-3)}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bottom-inner{max-width:560px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bottom-inner .btn{flex:1;min-height:52px}
+.bottom-inner .call{flex:none;width:52px;height:52px;padding:0;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.bottom-inner .call svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* 모달·토스트 */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(17,24,39,.5);backdrop-filter:blur(2px)}
+.modal-card{position:relative;width:100%;max-width:400px;background:#fff;border-radius:22px;padding:22px 20px 18px;box-shadow:0 24px 60px -20px rgba(17,24,39,.5);animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-ico{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.modal-ico svg{width:24px;height:24px;stroke:var(--accent-dark);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modal-card h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.modal-card p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.65}
+.modal-summary{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface);font-size:12.5px;color:var(--ink);line-height:1.7;font-weight:600;white-space:pre-line}
+.modal-card .btn{margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:90;max-width:min(92vw,420px);padding:12px 16px;border-radius:13px;background:#2A2420;color:#fff;font-size:12.5px;font-weight:600;line-height:1.55;box-shadow:0 16px 34px -12px rgba(17,24,39,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="demo-bar" id="demoBar">
+    <span>샘플 · 실제 교회가 아닌 <b>데모 페이지</b></span>
+    <button class="close" type="button" aria-label="샘플 안내 닫기" onclick="document.getElementById('demoBar').hidden=true">×</button>
+  </div>
+
+  <header class="hero">
+    <div class="hero-media">
+      <img src="assets/hero.jpg" alt="햇살이 드는 작은 교회 예배당 (샘플 이미지)" width="1152" height="864" fetchpriority="high">
+      <span class="hero-badge"><i></i>이번 주 주보가 올라왔습니다</span>
+    </div>
+    <div class="hero-inner">
+      <h1>은혜담은교회<span>한 사람을 소중히 여기는 공동체</span></h1>
+      <p>말씀 안에서 함께 자라는 작은 교회입니다. 처음 오셔도 어색하지 않게 안내해 드립니다.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-scroll="#bulletin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          이번 주 주보 보기
+        </button>
+        <button class="btn btn-line" type="button" data-scroll="#worship">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          예배 안내
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sheet">
+    <div class="next">
+      <div class="next-card">
+        <span class="next-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        </span>
+        <div class="next-body">
+          <span class="next-label"><i></i>다음 예배</span>
+          <b id="nextName">예배 안내를 불러오는 중</b>
+          <span id="nextWhen">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="jump" aria-label="페이지 바로가기">
+    <div class="jump-row">
+      <a href="#worship">예배 안내</a>
+      <a href="#bulletin">이번 주 주보</a>
+      <a href="#sermon">설교 영상</a>
+      <a href="#welcome">새가족·기도제목</a>
+      <a href="#location">오시는 길</a>
+    </div>
+  </nav>
+
+  <!-- 예배 -->
+  <section id="worship">
+    <span class="eyebrow">WORSHIP</span>
+    <h2>예배 시간 안내</h2>
+    <p class="lead">처음 오시는 분은 예배 10분 전에 오시면 안내 자리에서 도와드립니다.</p>
+
+    <ul class="worship-list" id="worshipList">
+      <li class="worship" data-dow="0" data-h="9" data-m="0">
+        <div class="when"><b>09:00</b><span>주일</span></div>
+        <div class="what"><b>주일 1부 예배</b><span>찬양 · 말씀 · 성찬(첫째 주)</span></div>
+        <div class="place">본당<br>2층</div>
+      </li>
+      <li class="worship" data-dow="0" data-h="11" data-m="0">
+        <div class="when"><b>11:00</b><span>주일</span></div>
+        <div class="what"><b>주일 2부 예배</b><span>유초등부·중고등부는 따로 모입니다</span></div>
+        <div class="place">본당<br>2층</div>
+      </li>
+      <li class="worship" data-dow="3" data-h="19" data-m="30">
+        <div class="when"><b>19:30</b><span>수요일</span></div>
+        <div class="what"><b>수요예배</b><span>말씀 나눔 · 기도회</span></div>
+        <div class="place">본당<br>2층</div>
+      </li>
+      <li class="worship" data-dow="5" data-h="20" data-m="0">
+        <div class="when"><b>20:00</b><span>금요일</span></div>
+        <div class="what"><b>금요기도회</b><span>찬양 · 통성기도</span></div>
+        <div class="place">본당<br>2층</div>
+      </li>
+      <li class="worship" data-dow="2,3,4,5,6" data-h="5" data-m="30">
+        <div class="when"><b>05:30</b><span>화~토</span></div>
+        <div class="what"><b>새벽기도회</b><span>월요일은 쉽니다</span></div>
+        <div class="place">본당<br>2층</div>
+      </li>
+    </ul>
+    <p class="notice-line"><b>주차 안내</b> · 교회 앞 주차장 20대, 주일에는 뒤편 임시 주차장을 함께 엽니다. 처음 오시면 안내 봉사자가 자리를 잡아 드립니다.</p>
+  </section>
+
+  <!-- 주보 -->
+  <section id="bulletin">
+    <span class="eyebrow">BULLETIN</span>
+    <h2>이번 주 주보</h2>
+    <p class="lead">종이 주보를 들고 오지 않아도 됩니다. 순서와 광고를 그대로 볼 수 있어요.</p>
+
+    <div class="bulletin">
+      <div class="bulletin-head">
+        <span class="church">은혜담은교회</span>
+        <h3 id="bulletinTitle">주일예배 주보</h3>
+        <p id="bulletinDate">2026년 12월 13일 · 주일</p>
+      </div>
+
+      <div class="week-tabs" role="tablist" aria-label="주보 주차">
+        <button class="week-tab" role="tab" aria-selected="true" data-week="w1" type="button">이번 주 · 12/13</button>
+        <button class="week-tab" role="tab" aria-selected="false" data-week="w2" type="button">지난 주 · 12/6</button>
+      </div>
+
+      <div class="sec-tabs" role="tablist" aria-label="주보 항목">
+        <button class="sec-tab" role="tab" aria-selected="true" data-sec="order" type="button">예배 순서</button>
+        <button class="sec-tab" role="tab" aria-selected="false" data-sec="news" type="button">광고·소식</button>
+        <button class="sec-tab" role="tab" aria-selected="false" data-sec="verse" type="button">암송 말씀</button>
+      </div>
+
+      <div class="bulletin-body">
+        <!-- 이번 주 -->
+        <div class="bsec on" data-week="w1" data-sec="order">
+          <ol class="order">
+            <li><span class="role">사회</span><span class="item">예배로의 부름<small>시편 100편 4절</small></span></li>
+            <li><span class="role">찬송</span><span class="item">30장 · 84장<small>다 같이</small></span></li>
+            <li><span class="role">기도</span><span class="item">대표 기도<small>김은혜 집사</small></span></li>
+            <li><span class="role">성경</span><span class="item">마태복음 11:28-30<small>봉독 후 말씀</small></span></li>
+            <li><span class="role">찬양</span><span class="item">할렐루야 찬양대<small>1부 · 2부</small></span></li>
+            <li><span class="role">설교</span><span class="item">수고하고 무거운 짐 진 자들아<small>담임 목사</small></span></li>
+            <li><span class="role">헌금</span><span class="item">감사의 헌금<small>헌금 위원</small></span></li>
+            <li><span class="role">축도</span><span class="item">담임 목사</span></li>
+          </ol>
+        </div>
+
+        <div class="bsec" data-week="w1" data-sec="news">
+          <ul class="bnote">
+            <li><b>성탄 축하 예배</b> · 12월 20일(주일) 2부 예배는 성탄 축하 예배로 드립니다. 어린이 찬양과 성탄 연극이 있습니다.</li>
+            <li><b>성탄 전야 예배</b> · 12월 24일(목) 오후 7시 30분. 가족과 함께 오세요.</li>
+            <li><b>성탄 주간 새벽기도</b> · 12월 22일(화)부터 24일(목)까지 특별 새벽기도로 모입니다.</li>
+            <li><b>구역 모임</b> · 이번 주 각 구역에서 모입니다. 시간은 구역장께 문의해 주세요.</li>
+            <li><b>봉사자 모집</b> · 성탄 장식과 안내 봉사자를 찾습니다. 게시판에 이름을 적어 주세요.</li>
+          </ul>
+        </div>
+
+        <div class="bsec" data-week="w1" data-sec="verse">
+          <div class="memory">
+            <span class="ref">마태복음 11장 28절</span>
+            <p>“수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라”</p>
+          </div>
+          <p class="bulletin-note">이번 주 암송은 가정예배에서 함께 낭독하고, 다음 주일 나눔 때 서로 확인합니다.</p>
+        </div>
+
+        <!-- 지난 주 -->
+        <div class="bsec" data-week="w2" data-sec="order">
+          <ol class="order">
+            <li><span class="role">사회</span><span class="item">예배로의 부름<small>이사야 40장 8절</small></span></li>
+            <li><span class="role">찬송</span><span class="item">50장 · 92장<small>다 같이</small></span></li>
+            <li><span class="role">기도</span><span class="item">대표 기도<small>박성실 집사</small></span></li>
+            <li><span class="role">성경</span><span class="item">이사야 40:1-11<small>봉독 후 말씀</small></span></li>
+            <li><span class="role">찬양</span><span class="item">할렐루야 찬양대<small>1부 · 2부</small></span></li>
+            <li><span class="role">설교</span><span class="item">광야를 지나는 길 위에서<small>담임 목사</small></span></li>
+            <li><span class="role">헌금</span><span class="item">감사의 헌금<small>헌금 위원</small></span></li>
+            <li><span class="role">축도</span><span class="item">담임 목사</span></li>
+          </ol>
+        </div>
+
+        <div class="bsec" data-week="w2" data-sec="news">
+          <ul class="bnote">
+            <li><b>대림절 둘째 주일</b> · 저녁에는 가정에서 촛불을 켜고 기도해 주세요.</li>
+            <li><b>교사 위로회</b> · 유초등부 교사를 위한 위로회가 수요예배 후에 있습니다.</li>
+            <li><b>성탄 장식 봉사</b> · 12월 둘째 주 토요일 오전 10시에 함께 준비합니다.</li>
+            <li><b>수요예배</b> · 19시 30분, 본당 2층에서 말씀 나눔이 있습니다.</li>
+          </ul>
+        </div>
+
+        <div class="bsec" data-week="w2" data-sec="verse">
+          <div class="memory">
+            <span class="ref">이사야 40장 31절</span>
+            <p>“오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요”</p>
+          </div>
+          <p class="bulletin-note">지난 주 암송 말씀입니다. 다시 한 번 함께 읽어 보세요.</p>
+        </div>
+      </div>
+
+      <div class="bulletin-foot">
+        <span>본문 · 개역한글(저작권 만료)<br>실제 납품 시 교회가 쓰는 역본으로 바꿉니다</span>
+        <button type="button" id="pdfBtn">주보 PDF 저장</button>
+      </div>
+    </div>
+    <p class="bulletin-note">‘주보랑’과 연결하면 주보 제작 파일을 올리는 대로 이 화면이 자동으로 바뀝니다.</p>
+  </section>
+
+  <!-- 설교 -->
+  <section id="sermon">
+    <span class="eyebrow">SERMON</span>
+    <h2>주일 설교</h2>
+    <p class="lead">지난주에 놓친 말씀은 영상으로 다시 들을 수 있습니다.</p>
+
+    <div class="sermon">
+      <img src="assets/sermon.jpg" alt="창가에 놓인 성경 (샘플 이미지)" width="1100" height="619" loading="lazy">
+      <button class="play" type="button" data-demo="영상" aria-label="설교 영상 재생 (데모)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="sermon-meta">
+        <span class="date">12월 13일 주일예배 · 2부</span>
+        <b>수고하고 무거운 짐 진 자들아</b>
+        <span>마태복음 11:28-30 · 담임 목사 (예시)</span>
+      </div>
+    </div>
+
+    <ul class="sermon-list">
+      <li><span class="n">2</span><button type="button" data-demo="영상"><b>광야를 지나는 길 위에서</b><span class="d">12/06</span></button></li>
+      <li><span class="n">3</span><button type="button" data-demo="영상"><b>기다림의 자리</b><span class="d">11/29</span></button></li>
+    </ul>
+    <p class="notice-line">실제 납품 시 교회 유튜브 채널의 설교 영상이 이 카드에 그대로 연결됩니다.</p>
+  </section>
+
+  <!-- 새가족 -->
+  <section id="welcome">
+    <span class="eyebrow">WELCOME</span>
+    <h2>새가족 등록 ·<br>기도제목 나눔</h2>
+    <p class="lead">등록하시면 담당자가 주중에 연락드립니다. 기도제목은 담임 목사와 기도팀이 함께 기도합니다.</p>
+
+    <form class="form-card" id="welcomeForm" novalidate>
+      <div class="seg" role="tablist" aria-label="등록 종류">
+        <button type="button" role="tab" aria-selected="true" id="tabNew" aria-controls="fieldsNew">새가족 등록</button>
+        <button type="button" role="tab" aria-selected="false" id="tabPray" aria-controls="fieldsBoth" tabindex="-1">기도제목 남기기</button>
+      </div>
+
+      <div class="field">
+        <label for="visitorName">이름 <span class="req">필수</span></label>
+        <input class="control" id="visitorName" name="name" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="20" required>
+        <p class="err" id="nameErr">이름을 입력해 주세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="visitorPhone">연락처 <span class="req">필수</span></label>
+        <input class="control" id="visitorPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
+        <p class="err" id="phoneErr">연락처를 010-0000-0000 형식으로 입력해 주세요.</p>
+      </div>
+
+      <div class="field" id="visitField">
+        <label for="visit">참석 예배</label>
+        <select class="control" id="visit" name="visit">
+          <option>아직 정하지 못했어요</option>
+          <option>주일 1부 예배 (09:00)</option>
+          <option>주일 2부 예배 (11:00)</option>
+          <option>수요예배 (19:30)</option>
+          <option>금요기도회 (20:00)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message" id="messageLabel">남기실 말 <span style="font-size:11.5px;color:var(--ink-3);font-weight:600">(선택)</span></label>
+        <textarea class="control" id="message" name="message" placeholder="예: 아이와 함께 처음 방문하려고 합니다. / 어머니 수술을 위해 기도 부탁드립니다." maxlength="400"></textarea>
+        <p class="err" id="messageErr">기도제목을 적어 주세요.</p>
+      </div>
+
+      <button class="btn btn-primary btn-block form-submit" type="submit" id="submitBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <span id="submitText">새가족 등록하기</span>
+      </button>
+
+      <p class="form-foot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>입력한 내용은 이 데모 페이지에 저장되지 않습니다. 실제 납품 시 담당자 메일·시트로 전달됩니다.</span>
+      </p>
+    </form>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section id="location">
+    <span class="eyebrow">LOCATION</span>
+    <h2>오시는 길</h2>
+    <p class="lead">처음 오시면 2층 안내 자리에서 먼저 인사드립니다.</p>
+
+    <div class="map-card">
+      <div class="map-canvas" role="img" aria-label="교회 위치 약도 (샘플)">
+        <span class="block b1"></span><span class="block b2"></span><span class="block b3"></span><span class="block b4"></span>
+        <span class="map-pin"><span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.4"/></svg></span><span class="tag">은혜담은교회</span></span>
+        <span class="watermark">약도 예시</span>
+      </div>
+      <div class="map-body">
+        <div class="addr-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.4"/></svg>
+          <div><b>경남 창원시 ○○구 ○○로 45, 2층</b><span>○○초등학교 건너편 · 버스 정류장 도보 2분 (샘플 주소)</span></div>
+        </div>
+        <div class="info-grid">
+          <div class="info-row"><b>주차</b><span>교회 앞 20대 · 주일에는 뒤편 임시 주차장 추가</span></div>
+          <div class="info-row"><b>셔틀</b><span>주일 08:30 · 10:30 ○○역 2번 출구 출발 (예시)</span></div>
+          <div class="info-row"><b>대중교통</b><span>○○역 3번 출구 도보 8분 · ○○ 정류장 하차 2분</span></div>
+          <div class="info-row"><b>문의</b><span>010-0000-0000 · 카카오톡 채널 ‘은혜담은교회’</span></div>
+        </div>
+        <div class="map-actions">
+          <button class="btn btn-line" type="button" data-demo="길찾기">길찾기</button>
+          <button class="btn btn-line" type="button" id="copyAddr">주소 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>은혜담은교회</b> · 담임 목사 (예시) · 010-0000-0000<br>경남 창원시 ○○구 ○○로 45, 2층</p>
+    <span class="demo-note">포트폴리오 데모 · 실제 교회 정보가 아닙니다</span>
+  </footer>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="call" type="button" data-demo="전화" aria-label="전화 문의">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      </button>
+      <button class="btn btn-line" type="button" data-demo="카톡">카톡 문의</button>
+      <button class="btn btn-primary" type="button" data-scroll="#welcome">새가족 등록</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <div class="modal-ico">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h3 id="modalTitle">전달되었습니다 (데모)</h3>
+    <p id="modalText">데모 샘플 화면입니다 — 실제 납품 시 담당자 메일·시트로 전달됩니다.</p>
+    <div class="modal-summary" id="modalSummary" hidden></div>
+    <button class="btn btn-primary btn-block" type="button" data-close>확인</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* 토스트 */
+  var toastEl = $("#toast"), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2800);
+  }
+
+  /* 부드러운 이동 */
+  $$("[data-scroll]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var t = $(btn.getAttribute("data-scroll"));
+      if(t) t.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  /* 데모 안내 */
+  var demoMsg = {
+    "카톡": "데모 화면입니다. 실제 납품 시 교회 카카오톡 채널로 연결됩니다.",
+    "전화": "데모 화면입니다. 실제 납품 시 교회 대표번호로 전화가 걸립니다.",
+    "길찾기": "데모 화면입니다. 실제 납품 시 카카오맵·네이버지도 길찾기로 연결됩니다.",
+    "영상": "데모에서는 영상이 재생되지 않습니다. 실제 납품 시 교회 유튜브 설교 영상이 이 자리에 연결됩니다."
+  };
+  $$("[data-demo]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var k = btn.getAttribute("data-demo");
+      if(k === "영상"){
+        $("#modalTitle").textContent = "설교 영상 (데모)";
+        $("#modalText").textContent = demoMsg["영상"];
+        $("#modalSummary").hidden = true;
+        openModal();
+      } else { toast(demoMsg[k] || "데모 화면입니다."); }
+    });
+  });
+
+  /* 다음 예배 계산 */
+  var services = [
+    {name:"주일 1부 예배", dows:[0], h:9, m:0, label:"주일"},
+    {name:"주일 2부 예배", dows:[0], h:11, m:0, label:"주일"},
+    {name:"수요예배", dows:[3], h:19, m:30, label:"수요일"},
+    {name:"금요기도회", dows:[5], h:20, m:0, label:"금요일"},
+    {name:"새벽기도회", dows:[2,3,4,5,6], h:5, m:30, label:"새벽"}
+  ];
+  function nextService(){
+    var now = new Date(), best = null;
+    services.forEach(function(s){
+      s.dows.forEach(function(dow){
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), s.h, s.m, 0, 0);
+        var diff = (dow - now.getDay() + 7) % 7;
+        d.setDate(d.getDate() + diff);
+        if(d.getTime() <= now.getTime()) d.setDate(d.getDate() + 7);
+        if(!best || d < best.when) best = {s:s, when:d};
+      });
+    });
+    return best;
+  }
+  function fmtWhen(s, when){
+    var now = new Date();
+    var sameDay = when.toDateString() === now.toDateString();
+    var days = Math.round((new Date(when.getFullYear(),when.getMonth(),when.getDate()) - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+    var wd = ["일","월","화","수","목","금","토"][when.getDay()];
+    var md = (when.getMonth()+1) + "월 " + when.getDate() + "일(" + wd + ")";
+    var hm = ("0"+when.getHours()).slice(-2) + ":" + ("0"+when.getMinutes()).slice(-2);
+    var whenText = sameDay ? "오늘 " + hm : (days === 1 ? "내일 " + hm : md + " " + hm);
+    var mins = Math.round((when - now)/60000);
+    var remain;
+    if(mins < 60) remain = mins + "분 후";
+    else if(mins < 60*24) remain = Math.floor(mins/60) + "시간 " + (mins%60) + "분 후";
+    else remain = days + "일 후";
+    return whenText + " · " + remain;
+  }
+  var nb = nextService();
+  if(nb){
+    $("#nextName").textContent = nb.s.name + " · " + ("0"+nb.when.getHours()).slice(-2) + ":" + ("0"+nb.when.getMinutes()).slice(-2);
+    $("#nextWhen").textContent = fmtWhen(nb.s, nb.when);
+    /* 오늘 예배 카드 강조 */
+    $$("#worshipList .worship").forEach(function(li){
+      var same = new Date().toDateString() === nb.when.toDateString();
+      var dows = li.getAttribute("data-dow").split(",").map(Number);
+      var h = +li.getAttribute("data-h"), m = +li.getAttribute("data-m");
+      li.classList.toggle("now", same && dows.indexOf(nb.when.getDay()) > -1 && h === nb.when.getHours() && m === nb.when.getMinutes());
+    });
+  }
+
+  /* 주보 탭 */
+  var week = "w1", sec = "order";
+  var bulletinTitle = {w1:"주일예배 주보", w2:"주일예배 주보 (지난 주)"};
+  var bulletinDate = {w1:"2026년 12월 13일 · 주일", w2:"2026년 12월 6일 · 주일"};
+  function renderBulletin(){
+    $$(".bsec").forEach(function(p){
+      p.classList.toggle("on", p.getAttribute("data-week") === week && p.getAttribute("data-sec") === sec);
+    });
+    $$(".week-tab").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-week") === week ? "true" : "false"); });
+    $$(".sec-tab").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-sec") === sec ? "true" : "false"); });
+    $("#bulletinTitle").textContent = bulletinTitle[week];
+    $("#bulletinDate").textContent = bulletinDate[week];
+  }
+  $$(".week-tab").forEach(function(b){
+    b.addEventListener("click", function(){ week = b.getAttribute("data-week"); renderBulletin(); });
+  });
+  $$(".sec-tab").forEach(function(b){
+    b.addEventListener("click", function(){ sec = b.getAttribute("data-sec"); renderBulletin(); });
+  });
+
+  /* 주보 PDF 안내 */
+  $("#pdfBtn").addEventListener("click", function(){
+    toast("데모 화면입니다. 실제 납품 시 주보 PDF·이미지 다운로드가 연결됩니다.");
+  });
+
+  /* 새가족/기도제목 모드 */
+  var mode = "new";
+  var tabNew = $("#tabNew"), tabPray = $("#tabPray");
+  function setMode(next){
+    mode = next;
+    var isNew = next === "new";
+    tabNew.setAttribute("aria-selected", isNew ? "true" : "false");
+    tabPray.setAttribute("aria-selected", isNew ? "false" : "true");
+    $("#visitField").classList.toggle("hidden", !isNew);
+    $("#messageLabel").innerHTML = isNew
+      ? '남기실 말 <span style="font-size:11.5px;color:var(--ink-3);font-weight:600">(선택)</span>'
+      : '기도제목 <span class="req">필수</span>';
+    $("#message").placeholder = isNew
+      ? "예: 아이와 함께 처음 방문하려고 합니다."
+      : "예: 어머니 수술을 위해 기도 부탁드립니다.";
+    $("#submitText").textContent = isNew ? "새가족 등록하기" : "기도제목 남기기";
+    $("#messageErr").classList.toggle("on", false);
+    $("#message").classList.remove("bad");
+  }
+  tabNew.addEventListener("click", function(){ setMode("new"); });
+  tabPray.addEventListener("click", function(){ setMode("pray"); });
+
+  /* 전화번호 자동 하이픈 */
+  var phone = $("#visitorPhone");
+  phone.addEventListener("input", function(){
+    var d = phone.value.replace(/\D/g, "").slice(0, 11);
+    var out = d;
+    if(d.length > 3 && d.length <= 7) out = d.slice(0,3) + "-" + d.slice(3);
+    else if(d.length > 7) out = d.slice(0,3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(d.length - 4);
+    phone.value = out;
+  });
+
+  /* 폼 검증 */
+  var form = $("#welcomeForm"), nameEl = $("#visitorName"), nameErr = $("#nameErr"), phoneErr = $("#phoneErr"), msgEl = $("#message"), msgErr = $("#messageErr");
+  function setErr(el, errEl, bad){ el.classList.toggle("bad", bad); if(errEl) errEl.classList.toggle("on", bad); }
+  nameEl.addEventListener("input", function(){ if(nameEl.value.trim()) setErr(nameEl, nameErr, false); });
+  phone.addEventListener("blur", function(){ setErr(phone, phoneErr, !!phone.value && !/^01[016789]-\d{3,4}-\d{4}$/.test(phone.value)); });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var okName = nameEl.value.trim().length >= 1;
+    var okPhone = /^01[016789]-\d{3,4}-\d{4}$/.test(phone.value);
+    var okMsg = mode === "new" ? true : msgEl.value.trim().length > 0;
+    setErr(nameEl, nameErr, !okName);
+    setErr(phone, phoneErr, !okPhone);
+    setErr(msgEl, msgErr, !okMsg);
+    if(!okName || !okPhone || !okMsg){
+      var firstBad = form.querySelector(".control.bad");
+      if(firstBad) firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    var masked = phone.value.replace(/(\d{3})[-\s]?(\d{3,4})[-\s]?(\d{4})/, "$1-****-$3");
+    var lines = [];
+    lines.push((mode === "new" ? "새가족 등록" : "기도제목") + " · " + nameEl.value.trim() + " · " + masked);
+    if(mode === "new") lines.push("참석 예배: " + $("#visit").value);
+    if(msgEl.value.trim()) lines.push("남긴 내용: " + msgEl.value.trim().slice(0, 60) + (msgEl.value.trim().length > 60 ? "…" : ""));
+    $("#modalTitle").textContent = mode === "new" ? "등록되었습니다 (데모)" : "기도제목이 전달되었습니다 (데모)";
+    $("#modalText").textContent = "데모 샘플 화면입니다 — 실제 납품 시 담당자 메일·시트로 전달됩니다.";
+    $("#modalSummary").textContent = lines.join("\n");
+    $("#modalSummary").hidden = false;
+    openModal();
+    form.reset();
+    setErr(nameEl, nameErr, false); setErr(phone, phoneErr, false); setErr(msgEl, msgErr, false);
+  });
+
+  /* 모달 */
+  var modal = $("#modal"), lastFocus = null;
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lock");
+    var b = modal.querySelector(".btn"); if(b) b.focus();
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lock");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modal.addEventListener("click", function(e){ if(e.target.hasAttribute("data-close")) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    if(e.key === "Tab" && modal.classList.contains("open")){
+      var f = $$("button, [href], input, select, textarea", modal).filter(function(el){ return el.offsetParent !== null; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length-1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* 주소 복사 */
+  $("#copyAddr").addEventListener("click", function(){
+    var addr = "경남 창원시 ○○구 ○○로 45, 2층";
+    function done(){ toast("주소를 복사했습니다. (데모 주소)"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr).then(done, function(){ toast("주소: " + addr); });
+    } else { toast("주소: " + addr); }
+  });
+
+  /* 점프 내비 활성 */
+  var links = $$(".jump a"), targets = links.map(function(a){ return $(a.getAttribute("href")); });
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    targets.forEach(function(t){ if(t) io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>
