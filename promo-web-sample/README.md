@@ -3,7 +3,7 @@
 동네 가게·1인 학원 사장님께 보여 드리는 **납품 샘플 페이지**입니다.
 가상의 카페 `모퉁이커피`를 예시로 만들었고, 실제 매장이 아닙니다.
 
-- 라이브: https://sehoon303-se.github.io/promo-web-sample/
+- 라이브: https://sehoon303-se.github.io/juborang-logo/promo-web-sample/
 - 파일: `index.html` **하나** (HTML + CSS + JS + 사진까지 모두 들어 있음)
 
 ## 이 샘플에 들어간 것
